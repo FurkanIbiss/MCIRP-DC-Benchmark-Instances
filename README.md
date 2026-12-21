@@ -1,7 +1,5 @@
 # MCIRP-DC Benchmark Instances
 
-> Draft for review: manuscript metadata and dataset license require confirmation before public release.
-
 This repository contains benchmark instances for the Multi-Compartment Inventory Routing Problem with Dedicated Compartments (MCIRP-DC).
 
 ## Problem
