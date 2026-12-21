@@ -1,6 +1,6 @@
 # MCIRP-DC Benchmark Instances
 
-> Draft for review: manuscript metadata, exact file format, and license require confirmation before publication.
+> Draft for review: manuscript metadata and dataset license require confirmation before public release.
 
 This repository contains benchmark instances for the Multi-Compartment Inventory Routing Problem with Dedicated Compartments (MCIRP-DC).
 
@@ -14,7 +14,7 @@ The study considers single-delivery and multiple-delivery variants.
 
 An Adaptive Large Neighborhood Search-Based Matheuristic for the Multi-Compartment Inventory Routing Problem with Dedicated Compartments
 
-Furkan İbiş, Ceren Gultekin, Ömer Berk Ölmez, Ali Ekici, Okan Örsan Özener, and İhsan Yanıkoğlu.
+Furkan İbiş, Ceren Gültekin, Ömer Berk Ölmez, Ali Ekici, Okan Örsan Özener, and İhsan Yanıkoğlu.
 
 The manuscript is unpublished; publication metadata will be updated when available.
 
@@ -90,6 +90,8 @@ Demand values, initial inventories, capacity parameters, and
 the maximum route length are stored with two decimal places.
 
 All numerical values use a period as the decimal separator.
+
+For each instance, a single random number generator is initialized with the instance-specific seed and used sequentially to generate customer coordinates, demand values, and initial inventories, in that order.
 
 ## Instance file format
 
