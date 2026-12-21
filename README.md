@@ -26,6 +26,7 @@ Files follow the pattern `customers_periods_instance.txt`; for example, `25_3_1.
 
 - `instances/`: benchmark instance text files
 - `README.md`: overview and citation information
+- `LICENSE`: Creative Commons Attribution 4.0 International license
 
 ## Instance generation
 
@@ -227,9 +228,10 @@ The associated research was supported by the Scientific and Technological Resear
 
 ## License
 
-The dataset license is pending confirmation by the authors.
+The benchmark instances in this repository are licensed under the
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-No specific license or permissions for reuse, modification, or redistribution are asserted at this stage.
+See the [LICENSE](LICENSE) file for details.
 
 ## Contact
 
