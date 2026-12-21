@@ -64,40 +64,147 @@ Once generated, demand values are treated as deterministic and known throughout 
 
 Instances with different planning horizon lengths are generated independently. Therefore, instances with the same customer count and instance index but different planning horizons should not be assumed to share the same underlying data.
 
-The exact random seeds, coordinate generation implementation, numerical precision, and rounding conventions have not yet been verified.
+### Random seed and numerical precision
+
+Instances are generated using Java's `java.util.Random`
+with a deterministic instance-specific seed:
+
+`seed = (100 + n) * T + k`
+
+where:
+
+- `n` is the number of customers.
+- `T` is the number of periods.
+- `k` is the instance index, ranging from 1 to 10.
+
+For example, the seed used for `25_3_1.txt` is 376.
+
+Customer coordinates are independently sampled from a uniform
+distribution over [0, 100) along each axis, while the depot
+is located at (50, 50).
+
+Distances are calculated using the Euclidean distance metric
+and stored with four decimal places.
+
+Demand values, initial inventories, capacity parameters, and
+the maximum route length are stored with two decimal places.
+
+All numerical values use a period as the decimal separator.
 
 ## Instance file format
 
-The mathematical problem requires the following input data:
+Each instance is stored as a plain-text file containing
+whitespace-separated numerical values. The file does not
+contain column headers or textual labels.
 
-| Symbol | Description |
+The data are stored sequentially in the following order:
+
+| Block | Description | Dimensions |
+|---|---|---|
+| 1 | Number of customers (`n`) | 1 |
+| 2 | Number of products (`m`) | 1 |
+| 3 | Number of periods (`T`) | 1 |
+| 4 | Distance matrix | (n+1) x (n+1) |
+| 5 | Customer demand values | (n*m) x T |
+| 6 | Customer storage capacity | 1 |
+| 7 | Initial inventories | n x m |
+| 8 | Compartment capacity | 1 |
+| 9 | Maximum route length | 1 |
+
+### Distance matrix
+
+The distance matrix contains the Euclidean distances between
+all nodes, including the depot.
+
+Node 0 represents the depot, and nodes 1 through n
+represent the customers.
+
+Rows and columns follow the same node ordering.
+The matrix is symmetric, with zero diagonal entries.
+
+Customer coordinates are not explicitly stored in the
+instance files. The precomputed distance matrix is provided
+instead.
+
+### Demand values
+
+The demand block contains n*m rows, each containing T
+demand values.
+
+Rows are ordered first by customer and then by product.
+Columns correspond to consecutive periods.
+
+For example, for an instance with three products:
+
+- Row 1: Customer 1, Product 1
+- Row 2: Customer 1, Product 2
+- Row 3: Customer 1, Product 3
+- Row 4: Customer 2, Product 1
+
+This ordering continues until all customer-product pairs
+have been included.
+
+### Customer storage capacity
+
+A single numerical value specifies the storage capacity
+applicable to every customer-product pair.
+
+This value is 40.00 for all benchmark instances.
+
+### Initial inventories
+
+The initial inventory block contains n rows and m columns.
+
+Each row corresponds to a customer, and each column
+corresponds to a product.
+
+### Compartment capacity
+
+A single numerical value specifies the capacity of each
+dedicated vehicle compartment.
+
+This value is 12.00 for all benchmark instances and applies
+individually to every product-specific compartment.
+
+### Maximum route length
+
+The final numerical value specifies the maximum permitted
+length of a vehicle route.
+
+This value is 300.00 for all benchmark instances.
+
+### Example: 25_3_1.txt
+
+The following table describes the line structure of the
+original instance file `25_3_1.txt`.
+
+| Line(s) | Content |
 |---|---|
-| `n` | Number of customers |
-| `T` | Number of periods |
-| `P` | Number of products |
-| `d_ipt` | Demand of customer i for product p in period t |
-| `I_ip^0` | Initial inventory of product p at customer i |
-| `C_ip` | Storage capacity of customer i for product p |
-| `Q_p` | Vehicle compartment capacity for product p |
-| `L` | Maximum permitted route length |
-| `b_ij` | Travel distance between nodes i and j |
+| 1 | Number of customers: 25 |
+| 2 | Number of products: 3 |
+| 3 | Number of periods: 3 |
+| 4-29 | Distance matrix (26 x 26) |
+| 30-104 | Demand values (75 x 3) |
+| 105 | Customer storage capacity: 40.00 |
+| 106-130 | Initial inventories (25 x 3) |
+| 131 | Compartment capacity: 12.00 |
+| 132 | Maximum route length: 300.00 |
 
-The mathematical formulation uses node 0 to represent the depot and nodes 1 through n to represent customers.
+For example, the first three rows of the demand block are:
 
-The table above describes the mathematical input parameters rather than the physical structure of the text files.
+    2.50 2.95 4.39
+    3.26 3.65 2.65
+    3.77 2.09 4.47
 
-The following file-format details require verification against the original instance files or the corresponding parser:
+These rows represent the demands of customer 1 for products
+1, 2, and 3, respectively, over the three periods.
 
-- Header structure and parameter ordering
-- Coordinate representation
-- Customer and depot indexing within the files
-- Product and period ordering
-- Demand and initial inventory data layout
-- Representation of storage and compartment capacities
-- Distance calculation and rounding conventions
-- Field delimiters and numerical precision
+The first row of the initial inventory block is:
 
-A complete file-format specification and an annotated example will be added once these details have been verified.
+    1.96 1.42 1.48
+
+These values represent the initial inventories of the three
+products at customer 1.
 
 ## Delivery policies
 
